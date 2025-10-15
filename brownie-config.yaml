@@ -1,0 +1,23 @@
+dependencies:
+  - smartcontractkit/chainlink-brownie-contracts@1.1.1
+compiler:
+  solc:
+    optimizer:
+      enabled: true
+      runs: 200
+    remappings:
+      - "@chainlink=smartcontractkit/chainlink-brownie-contracts@1.1.1"
+dotenv: .env
+networks:
+  sepolia:
+    eth_usd_price_feed: "0xD4a33860578De61DBAbDc8BFdb98FD742fA7028e"
+    verify: true
+  mainnet-fork-dev:
+    eth_usd_price_feed: "0xc0053f3FBcCD593758258334Dfce24C2A9A673aD"
+    verify: false
+  development:
+    verify: false
+  genache-local:
+    verify: false
+wallets:
+  from_key: ${PRIVATE_KEY}
